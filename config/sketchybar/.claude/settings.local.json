@@ -12,7 +12,10 @@
       "Bash(NAME=\"vpn_status\" bash plugins/vpn_status.sh)",
       "Bash(NAME=\"layout_indicator\" bash plugins/layout_indicator.sh)",
       "Bash(bash:*)",
-      "Bash(NAME=\"cursor_spending\" bash plugins/cursor_spending.sh)"
+      "Bash(NAME=\"cursor_spending\" bash plugins/cursor_spending.sh)",
+      "Bash(tmux list-panes:*)",
+      "Bash(pgrep:*)",
+      "Bash(claude -r)"
     ],
     "deny": [],
     "ask": []

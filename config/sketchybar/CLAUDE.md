@@ -15,7 +15,7 @@ After modifying the configuration or plugins:
 sketchybar --reload
 
 # Check SketchyBar status
-sketchybar --query
+sketchybar --query bar
 
 # Test a specific plugin manually
 bash plugins/[plugin_name].sh
@@ -23,8 +23,8 @@ bash plugins/[plugin_name].sh
 
 ### Debugging
 ```bash
-# View SketchyBar logs
-tail -f /tmp/sketchybar_*.log
+# SketchyBar runs as a brew service; errors from the config and plugins land here
+tail -f /opt/homebrew/var/log/sketchybar/sketchybar.err.log
 
 # Test plugin output directly
 NAME="test_item" SENDER="routine" bash plugins/[plugin_name].sh
@@ -34,8 +34,9 @@ NAME="test_item" SENDER="routine" bash plugins/[plugin_name].sh
 
 ### Configuration Structure
 - **sketchybarrc**: Main configuration file that sets up the bar appearance, default item properties, and loads all plugins
-- **colors.sh**: Color scheme definitions (multiple themes available but mostly commented out)
+- **colors.sh**: the palette shared by sketchybarrc and the plugins
 - **plugins/**: Individual scripts for each bar item, executed by SketchyBar based on events or update frequencies
+- **plugins/aerospace.sh**: owns the AeroSpace strip (items `workspace.*` and `divider.*`) and the `focused_window` item. AeroSpace triggers it with `sketchybar --trigger aerospace_change` (configured in the repo's `aerospace.toml`); every run reconciles the bar against `aerospace list-*` output. Run it by hand with `bash plugins/aerospace.sh render`
 
 ### Plugin Architecture
 Plugins interact with SketchyBar through environment variables:
@@ -52,7 +53,7 @@ Plugins update their display using: `sketchybar --set "$NAME" property=value`
 4. **API integrations**: Custom plugins like cursor_spending.sh that fetch external data
 
 ### External Dependencies
-- **Required**: sketchybar binary, Hack Nerd Font (for icons)
+- **Required**: sketchybar binary, Hack Nerd Font (for icons), aerospace and jq (workspace strip)
 - **System tools**: osascript, pmset, sqlite3, curl
 - **Optional**: Spotify (for music indicator), Cursor (for spending tracker)
 

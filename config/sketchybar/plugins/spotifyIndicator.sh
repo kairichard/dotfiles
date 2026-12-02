@@ -1,8 +1,4 @@
 #!/usr/bin/env bash
-RUNNING=$(osascript -e 'if application "Spotify" is running then return 0')
-if [ "$RUNNING" == "0" ]; then
-  RUNNING=1
-fi
 PLAYING=0
 TRACK=""
 ALBUM=""
@@ -14,7 +10,7 @@ if [ "$(osascript -e 'if application "Spotify" is running then tell application 
   ALBUM=$(osascript -e 'tell application "Spotify" to get album of current track')
   sketchybar -m --set $NAME drawing=on
 fi
-if [ $RUNNING -eq 1 ] && [ $PLAYING -eq 1 ]; then
+if [ "$PLAYING" -eq 1 ]; then
   if [ "$ARTIST" == "" ]; then
     sketchybar -m --set $NAME label="$TRACK - $ALBUM"
   else

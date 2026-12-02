@@ -1,101 +1,66 @@
-# This is a demo config to showcase some of the most important commands.
-# It is meant to be changed and configured, as it is intentionally kept sparse.
-# For a (much) more advanced configuration example see my dotfiles:
-# https://github.com/FelixKratz/dotfiles
-source "$CONFIG_DIR/colors.sh" # Loads all defined colors
-
+#!/usr/bin/env bash
+# Bar layout, left to right:
+#   left    AeroSpace workspace strip and the focused window (plugins/aerospace.sh)
+#   center  Spotify
+#   right   date/time, battery, disk space, VPN
+source "$CONFIG_DIR/colors.sh"
 PLUGIN_DIR="$CONFIG_DIR/plugins"
-ITEM_DIR="$CONFIG_DIR/items"
 
-##### Bar Appearance #####
-# Configuring the general appearance of the bar.
-# These are only some of the options available. For all options see:
-# https://felixkratz.github.io/SketchyBar/config/bar
-# If you are looking for other colors, see the color picker:
-# https://felixkratz.github.io/SketchyBar/config/tricks#color-picker
-
-sketchybar --bar position=top height=40 blur_radius=30 color=0x40000000 sticky=on margin=15 corner_radius=5 y_offset=10 display=main
-
-sketchybar --animate sin 30
-
-
-##### Changing Defaults #####
-# We now change some default values, which are applied to all further items.
-# For a full list of all available item properties see:
-# https://felixkratz.github.io/SketchyBar/config/items
-
-default=(
-  padding_left=5
-  padding_right=5
-  icon.font="Hack Nerd Font:Bold:17.0"
-  label.font="Hack Nerd Font:Bold:14.0"
-  icon.color=0xffffffff
-  label.color=0xffeceff4
-  icon.padding_left=4
-  icon.padding_right=4
-  label.padding_left=4
-  label.padding_right=4
-)
-
-sketchybar --default "${default[@]}"
 ############## BAR ##############
-    sketchybar -m --bar \
-        height=32 \
+    sketchybar --bar \
         position=top \
+        display=main \
+        height=32 \
+        margin=15 \
+        y_offset=10 \
+        corner_radius=5 \
+        blur_radius=30 \
+        color=$BAR_COLOR \
         padding_left=0 \
         padding_right=0 \
-        color=0xff3b4252 \
+        sticky=on \
         shadow=off \
         topmost=off
 
 ############## ITEM DEFAULTS ###############
-    sketchybar -m --default \
-        label.padding_left=2 \
-        icon.padding_right=2 \
+    sketchybar --default \
+        padding_left=5 \
+        padding_right=5 \
+        icon.font="Hack Nerd Font:Bold:17.0" \
+        icon.color=$ICON_COLOR \
         icon.padding_left=6 \
+        icon.padding_right=2 \
+        label.font="Hack Nerd Font:Bold:14.0" \
+        label.color=$TEXT_COLOR \
+        label.padding_left=2 \
         label.padding_right=6
 
 ############## LEFT ITEMS ##############
-    # AEROSPACE WORKSPACES
-    SPACE_ICONS=("1" "2" "3" "4" "5" "6" "7" "8" "9")
-    
-    for i in "${!SPACE_ICONS[@]}"
-    do
-        sid=$((i+1))
-        sketchybar --add item space.$sid left \
-            --set space.$sid \
-                icon="${SPACE_ICONS[i]}" \
-                icon.padding_left=7 \
-                icon.padding_right=7 \
-                label.padding_right=7 \
-                label.font="Hack Nerd Font:Bold:12.0" \
-                background.corner_radius=5 \
-                background.height=21 \
-                script="$HOME/.config/sketchybar/plugins/aerospace.sh $sid" \
-                click_script="aerospace workspace $sid"
-    done
-    
-    # Trigger updates for all workspaces
-    sketchybar --add event aerospace_workspace_change
-    
-    # Initial workspace update
-    for i in {1..9}; do
-        NAME="space.$i" bash $HOME/.config/sketchybar/plugins/aerospace.sh $i
-    done
-    
-    # LAYOUT INDICATOR
-    sketchybar --add item layout_indicator left \
-        --set layout_indicator \
-            icon.font="Hack Nerd Font:Bold:16.0" \
+    # AEROSPACE WORKSPACES + FOCUSED WINDOW
+    # aerospace.sh creates every workspace.* and divider.* item and keeps the
+    # strip directly before focused_window. AeroSpace fires aerospace_change
+    # (see aerospace.toml); the routine run catches window changes that never
+    # moved focus.
+    sketchybar --add event aerospace_change \
+        --add item focused_window left \
+        --set focused_window \
+            icon="" \
+            icon.padding_left=6 \
+            icon.padding_right=2 \
+            icon.background.image.scale=0.5 \
             label.font="Hack Nerd Font:Bold:12.0" \
-            background.corner_radius=5 \
+            label.max_chars=60 \
+            label.padding_right=8 \
+            background.color=$ITEM_BG_COLOR \
             background.height=21 \
-            background.color=0xff57627A \
-            background.padding_left=7 \
-            background.padding_right=7 \
-            script="$HOME/.lace.pkgs/kairichard/config/sketchybar/plugins/layout_indicator.sh" \
-            click_script="$HOME/.lace.pkgs/kairichard/config/sketchybar/plugins/layout_toggle.sh" \
-            update_freq=2
+            background.corner_radius=5 \
+            background.padding_left=10 \
+        --add item aerospace left \
+        --set aerospace \
+            drawing=off \
+            update_freq=30 \
+            script="$PLUGIN_DIR/aerospace.sh render" \
+        --subscribe aerospace aerospace_change front_app_switched system_woke display_change
 
 ############## RIGHT ITEMS ##############
     # DATE TIME
@@ -111,52 +76,21 @@ sketchybar --default "${default[@]}"
         --set date_time background.height=21 \
         --set date_time background.corner_radius=5 \
         --set date_time background.padding_right=12 \
-        --set date_time script="/Users/kai/.lace.pkgs/kairichard/config/sketchybar/plugins/date_time.sh" \
+        --set date_time script="$PLUGIN_DIR/date_time.sh"
 
-    sketchybar --add item cursor_spending right \
-           --set cursor_spending \
-              icon="" \
-              icon.font="Font Awesome 6 Free:Solid:12.0" \
-              icon.color=0xffffffff \
-              label.font="SF Pro:Bold:12.0" \
-              label.color=0xffffffff \
-              background.color=0xff57627A \
-              background.height=21 \
-              background.corner_radius=5 \
-              background.padding_left=10 \
-              background.padding_right=10 \
-              script="$HOME/.config/sketchybar/plugins/cursor_spending.sh" \
-              update_freq=3600
-
-    # RAM USAGE
-    sketchybar -m --add item topmem right \
-        --set topmem icon= \
-        --set topmem icon.padding_left=8 \
-        --set topmem icon.padding_right=0 \
-        --set topmem label.padding_right=8 \
-        --set topmem label.padding_left=6 \
-        --set topmem label.color=0xffeceff4 \
-        --set topmem background.color=0xff57627A  \
-        --set topmem background.height=21 \
-        --set topmem background.corner_radius=5 \
-        --set topmem background.padding_right=7 \
-        --set topmem update_freq=2 \
-        --set topmem script="/Users/kai/.lace.pkgs/kairichard/config/sketchybar/plugins/topmem.sh" \
-
-    # CPU USAGE
-    sketchybar -m --add item cpu_percent right \
-        --set cpu_percent icon= \
-        --set cpu_percent icon.padding_left=8 \
-        --set cpu_percent icon.padding_right=0 \
-        --set cpu_percent label.padding_right=8 \
-        --set cpu_percent label.padding_left=6 \
-        --set cpu_percent label.color=0xffeceff4 \
-        --set cpu_percent background.color=0xff57627A  \
-        --set cpu_percent background.height=21 \
-        --set cpu_percent background.corner_radius=5 \
-        --set cpu_percent background.padding_right=7 \
-        --set cpu_percent update_freq=2 \
-        --set cpu_percent script="/Users/kai/.lace.pkgs/kairichard/config/sketchybar/plugins/cpu.sh" \
+    # BATTERY
+    sketchybar -m --add item battery right \
+        --set battery icon.padding_left=8 \
+        --set battery icon.padding_right=0 \
+        --set battery label.padding_right=8 \
+        --set battery label.padding_left=6 \
+        --set battery label.color=0xffeceff4 \
+        --set battery background.color=0xff57627A \
+        --set battery background.height=21 \
+        --set battery background.corner_radius=5 \
+        --set battery background.padding_right=7 \
+        --set battery update_freq=30 \
+        --set battery script="$PLUGIN_DIR/battery.sh"
 
     # DISK SPACE MONITOR
     sketchybar --add item disk_space right \
@@ -172,8 +106,9 @@ sketchybar --default "${default[@]}"
             background.corner_radius=5 \
             background.padding_right=7 \
             update_freq=30 \
-            script="$HOME/.lace.pkgs/kairichard/config/sketchybar/plugins/disk_space.sh"
-    
+            script="$PLUGIN_DIR/disk_space.sh"
+
+
     # VPN STATUS
     sketchybar --add item vpn_status right \
         --set vpn_status \
@@ -188,22 +123,8 @@ sketchybar --default "${default[@]}"
             background.corner_radius=5 \
             background.padding_right=7 \
             update_freq=5 \
-            script="$HOME/.lace.pkgs/kairichard/config/sketchybar/plugins/vpn_status.sh"
+            script="$PLUGIN_DIR/vpn_status.sh"
 
-    # MIC STATUS
-    sketchybar -m --add item mic right \
-        --set mic icon.padding_left=8 \
-        --set mic icon.padding_right=8 \
-        --set mic label.padding_right=0 \
-        --set mic label.padding_left=0 \
-        --set mic label.color=0xffeceff4 \
-        --set mic background.color=0xff57627A  \
-        --set mic background.height=21 \
-        --set mic background.corner_radius=5 \
-        --set mic background.padding_right=7 \
-        --set mic update_freq=3 \
-        --set mic script="/Users/kai/.lace.pkgs/kairichard/config/sketchybar/plugins/mic.sh" \
-        --set mic click_script="/Users/kai/.lace.pkgs/kairichard/config/sketchybar/plugins/mic_click.sh"
 
 
 ###################### CENTER ITEMS ###################
@@ -215,7 +136,7 @@ sketchybar --default "${default[@]}"
         --set spotifyIndicator background.height=21 \
         --set spotifyIndicator background.corner_radius=5 \
         --set spotifyIndicator background.padding_left=7 \
-        --set spotifyIndicator script="/Users/kai/.lace.pkgs/kairichard/config/sketchybar/plugins/spotifyIndicator.sh" \
+        --set spotifyIndicator script="$PLUGIN_DIR/spotifyIndicator.sh" \
         --set spotifyIndicator click_script="osascript -e 'tell application \"Spotify\" to pause'" \
         --subscribe spotifyIndicator spotify_change
 
