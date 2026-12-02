@@ -16,11 +16,15 @@ base: &basic
   - zshenv
   - spaceshiprc.zsh
   - oh-my-zsh
+  - gitconfig-personal
 
 desktop: &desktop
   - gsdrc
   - config/**/*
   - gnupg/**/*
+
+sailgp: &sailgp
+  - gitconfig-sailgp
 
 vim_bundles: &vim_bundles
   - <%= @package_path/"bootstrap/vim/update_bundles.sh" %>
@@ -32,6 +36,7 @@ macos: &macos
   config_files:
     - *basic
     - *desktop
+    - *sailgp
 
   setup:
     - <%= @package_path/"bootstrap/macos/brew" %>

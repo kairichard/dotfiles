@@ -1,0 +1,7 @@
+[user]
+  name = Kai Richard Koenig
+  email = kkonig@sailgp.com
+  signkey = 2191485A946AB7540D6AA7D6B1776913206BC425
+
+[core]
+sshCommand = "ssh -o IdentitiesOnly=yes -i ~/.ssh/sailgp_id_rsa -F /dev/null"

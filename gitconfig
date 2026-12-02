@@ -1,7 +1,3 @@
-[user]
-	name = Kai Richard König
-	email = kai.richard.koenig@gmail.com
-	signingkey = 1C8CD3503B7C1BFB
 [core]
 	editor = vim -f
 	excludesfile = ~/.gitignore
@@ -38,5 +34,14 @@
 [log]
 	mailmap = true
 
-[includeIf "gitdir:~/Workbench/m2dot/"]
+[includeIf "gitdir:~/Workbench/m2dot"]
     path = ~/Workbench/m2dot/.gitconfig
+
+[includeIf "gitdir:~/.lace.pkgs/"]
+    path = ~/.gitconfig-personal
+
+[includeIf "gitdir:~/Workbench/"]
+    path = ~/.gitconfig-personal
+
+[includeIf "gitdir:~/SailGP/"]
+    path = ~/.gitconfig-sailgp
