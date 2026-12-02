@@ -1,0 +1,80 @@
+{
+  "version": 4,
+  "lines": [
+    [
+      {
+        "id": "9e79b5e5-e179-4d90-b8d9-f85ce9b0349f",
+        "type": "model"
+      },
+      {
+        "id": "5f2b9acf-a3ae-4706-acce-d82c201866d2",
+        "type": "separator"
+      },
+      {
+        "id": "fe47cd84-3dda-435a-9bf2-f9af4a417923",
+        "type": "block-timer"
+      },
+      {
+        "id": "fb8cc6f1-04a4-489b-b437-fb1788317b25",
+        "type": "separator"
+      },
+      {
+        "id": "bf82f020-7d83-4645-a92b-2956cd5937d8",
+        "type": "context-length"
+      },
+      {
+        "id": "3745a648-704e-4e3f-a208-985fd353326d",
+        "type": "separator"
+      },
+      {
+        "id": "b9a62e37-c944-4805-8cff-3f752fb491a4",
+        "type": "custom-command",
+        "commandPath": "~/.cargo/bin/clauth which",
+        "timeout": 1000
+      },
+      {
+        "id": "a3d59bbf-c447-4c13-a07e-583b835d73f8",
+        "type": "separator"
+      },
+      {
+        "id": "b0672179-8161-4819-9e3c-880dc4fb510e",
+        "type": "session-usage"
+      },
+      {
+        "id": "0a992d7e-5f00-4171-9b94-f9ada659500d",
+        "type": "separator"
+      },
+      {
+        "id": "ec8a2001-a6c0-4757-a51e-c445dcdac1dc",
+        "type": "weekly-usage"
+      },
+      {
+        "id": "69c0ed9a-b05a-400a-ac8c-5eef9013c799",
+        "type": "separator"
+      },
+      {
+        "id": "073a6194-906f-4cb3-a398-e6fa9ee5cb6a",
+        "type": "reset-timer"
+      }
+    ],
+    [],
+    []
+  ],
+  "flexMode": "full-minus-40",
+  "compactThreshold": 60,
+  "colorLevel": 2,
+  "inheritSeparatorColors": false,
+  "globalBold": false,
+  "powerline": {
+    "enabled": false,
+    "separators": [
+      ""
+    ],
+    "separatorInvertBackground": [
+      false
+    ],
+    "startCaps": [],
+    "endCaps": [],
+    "autoAlign": false
+  }
+}

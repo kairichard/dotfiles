@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Keeps `clauth daemon` running: usage refresh, token rotation and the
+  personal → work fallback chain. Restarts it only after a crash, because a
+  second daemon exits 0 ("already running") and must not respawn in a loop.
+  stderr is appended to daemon.log, which clauth trims in place.
+  Install: ln -s <this file> ~/Library/LaunchAgents/
+           launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.kairichard.clauth-daemon.plist
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.kairichard.clauth-daemon</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/kai/.cargo/bin/clauth</string>
+    <string>daemon</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>/Users/kai/.local/bin:/Users/kai/.cargo/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+  </dict>
+  <key>WorkingDirectory</key>
+  <string>/Users/kai/.clauth</string>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <dict>
+    <key>SuccessfulExit</key>
+    <false/>
+  </dict>
+  <key>StandardOutPath</key>
+  <string>/Users/kai/.clauth/daemon.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/kai/.clauth/daemon.log</string>
+</dict>
+</plist>
