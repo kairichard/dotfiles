@@ -1,3 +1,6 @@
+# Keep PATH entries unique: zshrc sources this file a second time.
+typeset -U path PATH
+
 export PATH=/usr/local/bin:/usr/local/sbin:/opt/homebrew/bin:$PATH
 export PATH=/opt/homebrew/opt/gnu-sed/libexec/gnubin:$PATH
 export PATH=$HOME/.cmdline/bin:$PATH

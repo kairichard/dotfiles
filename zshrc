@@ -3,6 +3,7 @@
 
 # Path to your Oh My Zsh installation.
 export ZSH="$HOME/.oh-my-zsh"
+# Re-apply ~/.zshenv: /etc/zprofile's path_helper moved the system dirs ahead of ours.
 source $HOME/.zshenv
 # Set name of the theme to load --- if set to "random", it will
 # load a random theme each time Oh My Zsh is loaded, in which case,
@@ -107,10 +108,11 @@ unsetopt share_history
 
 export PYENV_ROOT="$HOME/.pyenv"
 [[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
-eval "$(pyenv init -)"
+# Shims first, so oh-my-zsh's pyenv plugin runs `pyenv init` once and stays quiet.
+export PATH="$PYENV_ROOT/shims:$PATH"
 
-source $(brew --prefix)/opt/spaceship/spaceship.zsh
-source $(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+source ${HOMEBREW_PREFIX:-/opt/homebrew}/opt/spaceship/spaceship.zsh
+source ${HOMEBREW_PREFIX:-/opt/homebrew}/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 source $ZSH/oh-my-zsh.sh
 ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=8" 
 
@@ -130,8 +132,6 @@ for file in `ls  $HOME/.cmdline/`; do
   [[ -f $HOME/.cmdline/$file ]] && source $HOME/.cmdline/$file;
 done
 
-autoload -U compinit; compinit -y
-
 # bun completions
 [ -s "/Users/kai/.bun/_bun" ] && source "/Users/kai/.bun/_bun"
 
@@ -150,3 +150,5 @@ export CARGO_TARGET_DIR="$HOME/.cargo/target-shared"
 
 # clauth completions
 source "/Users/kai/.clauth/completions/clauth.zsh"
+# The script is written for fpath autoload; sourced, it registers nothing.
+compdef _clauth clauth
