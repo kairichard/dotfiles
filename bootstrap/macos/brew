@@ -1,4 +1,4 @@
 #!/usr/bin/env bash
 
 echo 'brewing our machine'
-brew bundle --file=~/.macos/Brewfile
+brew bundle --file="$(dirname "$0")/../../Brewfile"
