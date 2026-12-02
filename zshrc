@@ -131,3 +131,22 @@ for file in `ls  $HOME/.cmdline/`; do
 done
 
 autoload -U compinit; compinit -y
+
+# bun completions
+[ -s "/Users/kai/.bun/_bun" ] && source "/Users/kai/.bun/_bun"
+
+# bun
+export BUN_INSTALL="$HOME/.bun"
+export PATH="$BUN_INSTALL/bin:$PATH"
+
+# Added by LM Studio CLI (lms)
+export PATH="$PATH:/Users/kai/.lmstudio/bin"
+# End of LM Studio CLI section
+
+
+# Shared Rust build directory — stops every project rebuilding the same dep tree.
+# NOTE: binaries now land in $CARGO_TARGET_DIR, not ./target/
+export CARGO_TARGET_DIR="$HOME/.cargo/target-shared"
+
+# clauth completions
+source "/Users/kai/.clauth/completions/clauth.zsh"
